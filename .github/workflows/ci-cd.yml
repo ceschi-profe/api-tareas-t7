@@ -94,6 +94,13 @@ jobs:
       packages: read
     steps:
       - uses: actions/checkout@v7
+        
+      - name: Desplegar contenedor
+        env:
+          IMAGEN: ${{ needs.empaquetar.outputs.imagen }}
+          APP_ENV: ${{ vars.APP_ENV || 'staging' }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: docker run -d --name api -p 8080:8000 -e APP_ENV -e API_TOKEN "$IMAGEN"
 
       - name: Iniciar sesión en GHCR
         env:
